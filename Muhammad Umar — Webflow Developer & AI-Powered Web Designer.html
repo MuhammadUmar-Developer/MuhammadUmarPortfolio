@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<!-- saved from url=(0045)file:///C:/Users/umarf/Downloads/index_2.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Umar — Webflow Developer &amp; AI-Powered Web Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./Muhammad Umar — Webflow Developer &amp; AI-Powered Web Designer_files/css2" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0f;
+    --cream: #f5f2eb;
+    --warm: #f0ebe0;
+    --accent: #c8a96e;
+    --accent2: #e07040;
+    --muted: #7a7570;
+    --border: rgba(10,10,15,0.1);
+    --card: #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--accent2);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.2s ease, height 0.2s ease, background 0.2s ease;
+    mix-blend-mode: multiply;
+  }
+  .cursor-follower {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.18s ease, opacity 0.2s ease;
+    opacity: 0.4;
+  }
+  body:hover .cursor { opacity: 1; }
+  a:hover ~ .cursor, button:hover ~ .cursor { width: 20px; height: 20px; }
+
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9997;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 3rem;
+    background: rgba(245,242,235,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent2); }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta {
+    background: var(--ink);
+    color: var(--cream) !important;
+    padding: 0.55rem 1.3rem;
+    border-radius: 2px;
+    font-size: 0.8rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--accent2) !important; color: white !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0 3rem;
+    padding-top: 90px;
+    position: relative;
+    overflow: hidden;
+    align-items: center;
+  }
+  .hero-bg-text {
+    position: absolute;
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(80px, 18vw, 240px);
+    font-weight: 800;
+    color: rgba(10,10,15,0.04);
+    bottom: -0.1em;
+    left: -0.05em;
+    white-space: nowrap;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+  .hero-left { position: relative; z-index: 2; padding: 4rem 0; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent2);
+    margin-bottom: 1.8rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 28px; height: 1.5px; background: var(--accent2);
+  }
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 5.5vw, 5rem);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.6rem;
+  }
+  .hero-title .line2 { color: var(--accent2); }
+  .hero-desc {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 460px;
+    margin-bottom: 2.8rem;
+    font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--ink);
+    color: var(--cream);
+    padding: 1rem 2rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: background 0.25s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-2px); }
+  .btn-primary svg { transition: transform 0.2s; }
+  .btn-primary:hover svg { transform: translateX(4px); }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    color: var(--ink);
+    padding: 1rem 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--ink);
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--accent2); border-color: var(--accent2); }
+  .hero-stats {
+    display: flex; gap: 2.4rem; margin-top: 3.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem; font-weight: 800; line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .stat-num span { color: var(--accent2); }
+  .stat-label { font-size: 0.75rem; color: var(--muted); margin-top: 0.3rem; text-transform: uppercase; letter-spacing: 0.07em; }
+
+  .hero-right {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; justify-content: center;
+    padding: 4rem 0 4rem 3rem;
+  }
+  .hero-card-stack {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    aspect-ratio: 1 / 1.1;
+  }
+  .hero-card-bg {
+    position: absolute;
+    width: 88%;
+    aspect-ratio: 3/4;
+    background: var(--ink);
+    border-radius: 4px;
+    top: 6%;
+    left: 6%;
+    transform: rotate(3deg);
+    opacity: 0.08;
+  }
+  .hero-card-main {
+    position: relative;
+    background: var(--card);
+    border-radius: 4px;
+    padding: 2.5rem;
+    border: 1px solid var(--border);
+    box-shadow: 0 40px 80px rgba(10,10,15,0.12), 0 8px 20px rgba(10,10,15,0.06);
+    animation: float 5s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  .hc-badge {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: #ecfdf5;
+    color: #059669;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.8rem;
+    border-radius: 100px;
+    margin-bottom: 1.4rem;
+  }
+  .hc-badge::before { content: '●'; font-size: 0.5rem; }
+  .hc-avatar {
+    width: 64px; height: 64px;
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem; font-weight: 800;
+    color: white;
+    margin-bottom: 1rem;
+  }
+  .hc-name { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 700; }
+  .hc-role { font-size: 0.82rem; color: var(--muted); margin-top: 0.2rem; margin-bottom: 1.5rem; }
+  .hc-skills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.6rem; }
+  .hc-skill {
+    font-size: 0.72rem; font-weight: 500;
+    padding: 0.3rem 0.7rem;
+    background: var(--warm);
+    border-radius: 2px;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+  }
+  .hc-skill.ai { background: #fef3c7; color: #92400e; }
+  .hc-divider { height: 1px; background: var(--border); margin: 1.2rem 0; }
+  .hc-rating { display: flex; align-items: center; gap: 0.5rem; }
+  .stars { color: #f59e0b; font-size: 0.9rem; letter-spacing: 0.05em; }
+  .hc-rating span { font-size: 0.78rem; color: var(--muted); }
+  .hc-rating strong { font-size: 0.88rem; }
+  .hc-badge-row { display: flex; gap: 0.6rem; margin-top: 1rem; }
+  .hc-mini-badge {
+    font-size: 0.66rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    color: var(--muted);
+  }
+  .hc-mini-badge.green { border-color: #86efac; background: #f0fdf4; color: #16a34a; }
+
+  /* SECTION WRAPPER */
+  section { padding: 7rem 3rem; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-size: 0.73rem; font-weight: 600; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent2);
+    margin-bottom: 1rem;
+  }
+  .section-label::before { content: ''; display: block; width: 22px; height: 1.5px; background: var(--accent2); }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 1.2rem;
+  }
+  .section-subtitle {
+    font-size: 1rem; color: var(--muted); line-height: 1.7; max-width: 520px;
+    font-weight: 300;
+  }
+
+  /* SERVICES */
+  #services { background: var(--ink); color: var(--cream); }
+  #services .section-label { color: var(--accent); }
+  #services .section-label::before { background: var(--accent); }
+  #services .section-title { color: var(--cream); }
+  #services .section-subtitle { color: rgba(245,242,235,0.5); }
+  .services-header { max-width: 600px; margin-bottom: 4rem; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .service-card {
+    background: var(--ink);
+    padding: 2.4rem 2rem;
+    transition: background 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .service-card:hover { background: rgba(255,255,255,0.04); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    width: 44px; height: 44px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 3px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 1.4rem;
+  }
+  .service-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem; font-weight: 700;
+    margin-bottom: 0.7rem;
+    color: var(--cream);
+  }
+  .service-desc {
+    font-size: 0.85rem; line-height: 1.65;
+    color: rgba(245,242,235,0.5);
+  }
+  .service-tag {
+    display: inline-block;
+    margin-top: 1.2rem;
+    font-size: 0.67rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid rgba(200,169,110,0.3);
+    border-radius: 2px;
+    color: var(--accent);
+  }
+  .service-tag.orange { border-color: rgba(224,112,64,0.4); color: var(--accent2); }
+
+  /* PORTFOLIO */
+  .portfolio-intro { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3.5rem; }
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5px;
+    background: var(--border);
+  }
+  .project-card {
+    background: var(--card);
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+  .project-card:first-child {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+  .project-thumb {
+    width: 100%; height: 280px;
+    object-fit: cover;
+    display: block;
+    background: var(--warm);
+    overflow: hidden;
+    position: relative;
+  }
+  .project-card:first-child .project-thumb { height: 380px; }
+  .project-thumb-inner {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    transition: transform 0.5s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card:hover .project-thumb-inner { transform: scale(1.04); }
+
+  /* Realistic site previews */
+  .preview-banquee {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+    color: white;
+    padding: 1.5rem;
+    text-align: left;
+  }
+  .preview-banquee .pnav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; opacity: 0.7; font-size: 0.55rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  .preview-banquee .phero { font-size: clamp(1rem, 2.5vw, 1.8rem); font-family: 'Syne', sans-serif; font-weight: 800; line-height: 1.15; margin-bottom: 0.8rem; }
+  .preview-banquee .psub { font-size: 0.55rem; opacity: 0.6; line-height: 1.5; max-width: 200px; }
+  .preview-banquee .pbtns { display: flex; gap: 0.4rem; margin-top: 0.8rem; }
+  .preview-banquee .pbtn { font-size: 0.5rem; padding: 0.3rem 0.7rem; border-radius: 2px; font-weight: 600; }
+  .preview-banquee .pbtn.solid { background: white; color: #0f172a; }
+  .preview-banquee .pbtn.outline { border: 1px solid rgba(255,255,255,0.3); color: white; }
+  .preview-banquee .pcards { display: flex; gap: 0.4rem; margin-top: 1.2rem; }
+  .preview-banquee .pcard { width: 60px; height: 36px; border-radius: 4px; }
+  .preview-banquee .pcard.c1 { background: linear-gradient(135deg, #1e40af, #3b82f6); }
+  .preview-banquee .pcard.c2 { background: linear-gradient(135deg, #6d28d9, #a78bfa); opacity: 0.6; }
+
+  .preview-isra {
+    background: linear-gradient(180deg, #0a2744 0%, #1a4a7a 50%, #f5f2eb 100%);
+    color: white;
+    padding: 1.5rem;
+    text-align: left;
+  }
+  .preview-isra .ptop { font-size: 0.45rem; opacity: 0.5; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.4rem; }
+  .preview-isra .pbig { font-family: 'Syne', sans-serif; font-size: clamp(0.9rem, 2vw, 1.5rem); font-weight: 800; color: #f0ebe0; line-height: 1.2; margin-bottom: 0.5rem; }
+  .preview-isra .psub { font-size: 0.5rem; opacity: 0.6; }
+  .preview-isra .pstats { display: flex; gap: 1rem; margin-top: 0.8rem; }
+  .preview-isra .pstat { text-align: center; }
+  .preview-isra .pstat-n { font-family: 'Syne', sans-serif; font-size: 0.9rem; font-weight: 800; }
+  .preview-isra .pstat-l { font-size: 0.38rem; opacity: 0.5; text-transform: uppercase; }
+
+  .preview-consulting {
+    background: #fafaf8;
+    color: #1a1a1a;
+    padding: 1.5rem;
+    text-align: left;
+  }
+  .preview-consulting .ptag { font-size: 0.45rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #c8a96e; margin-bottom: 0.5rem; }
+  .preview-consulting .pbig { font-family: 'Syne', sans-serif; font-size: clamp(0.85rem, 1.8vw, 1.3rem); font-weight: 800; line-height: 1.2; margin-bottom: 0.5rem; }
+  .preview-consulting .prow { display: flex; gap: 0.5rem; margin-top: 0.8rem; }
+  .preview-consulting .pcol { flex: 1; padding: 0.5rem; background: #f0ebe0; border-radius: 2px; }
+  .preview-consulting .pcol-label { font-size: 0.38rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #888; margin-bottom: 0.2rem; }
+  .preview-consulting .pcol-val { font-size: 0.6rem; font-weight: 600; color: #1a1a1a; }
+
+  .preview-prisma {
+    background: linear-gradient(135deg, #f8f4f0, #e8e0d8);
+    color: #1a1a1a;
+    padding: 1.5rem;
+    text-align: left;
+    position: relative;
+  }
+  .preview-prisma .plogo { font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 800; margin-bottom: 0.6rem; color: #c8a96e; }
+  .preview-prisma .ph { font-family: 'Syne', sans-serif; font-size: clamp(0.85rem, 1.8vw, 1.3rem); font-weight: 800; line-height: 1.15; margin-bottom: 0.5rem; }
+  .preview-prisma .pp { font-size: 0.5rem; opacity: 0.6; line-height: 1.5; max-width: 180px; }
+  .preview-prisma .pblocklist { margin-top: 0.6rem; display: flex; flex-direction: column; gap: 0.25rem; }
+  .preview-prisma .pblock { height: 4px; background: #c8a96e; border-radius: 2px; opacity: 0.4; }
+  .preview-prisma .pblock:nth-child(2) { width: 70%; }
+  .preview-prisma .pblock:nth-child(3) { width: 50%; }
+
+  .preview-mntn {
+    background: linear-gradient(160deg, #111827 0%, #1f2937 40%, #374151 100%);
+    color: white;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .preview-mntn .peyebrow { font-size: 0.42rem; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.5; margin-bottom: 0.4rem; }
+  .preview-mntn .pbig { font-family: 'Syne', sans-serif; font-size: clamp(1rem, 2.2vw, 1.6rem); font-weight: 800; line-height: 1.1; }
+  .preview-mntn .pbig span { color: #86efac; }
+  .preview-mntn .pmountain {
+    margin-top: 0.8rem;
+    width: 100%; height: 50px;
+    position: relative; overflow: hidden;
+  }
+  .preview-mntn .pmountain svg { width: 100%; height: 100%; }
+
+  .project-info { padding: 1.6rem 1.8rem; }
+  .project-category {
+    font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 0.4rem;
+  }
+  .project-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.15rem; font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  .project-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; }
+  .project-link {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    font-size: 0.77rem; font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 1px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .project-link:hover { color: var(--accent2); border-color: var(--accent2); }
+  .client-badge {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 0.66rem; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border-radius: 2px;
+    margin-bottom: 0.6rem;
+  }
+
+  /* AI SECTION */
+  #ai-section {
+    background: linear-gradient(135deg, #0a0a0f 0%, #1a1008 100%);
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+  #ai-section::after {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(200,169,110,0.12) 0%, transparent 70%);
+    top: -200px; right: -100px;
+    pointer-events: none;
+  }
+  .ai-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .ai-left .section-label { color: var(--accent); }
+  .ai-left .section-label::before { background: var(--accent); }
+  .ai-left .section-title { color: var(--cream); }
+  .ai-left .section-subtitle { color: rgba(245,242,235,0.5); margin-bottom: 2.5rem; }
+  .ai-features { display: flex; flex-direction: column; gap: 1.2rem; }
+  .ai-feat {
+    display: flex; gap: 1rem;
+    padding: 1.4rem;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 3px;
+    background: rgba(255,255,255,0.02);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .ai-feat:hover { border-color: rgba(200,169,110,0.3); background: rgba(200,169,110,0.04); }
+  .ai-feat-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    background: rgba(200,169,110,0.12);
+    border-radius: 3px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .ai-feat-title { font-family: 'Syne', sans-serif; font-size: 0.92rem; font-weight: 700; color: var(--cream); margin-bottom: 0.25rem; }
+  .ai-feat-desc { font-size: 0.8rem; line-height: 1.6; color: rgba(245,242,235,0.45); }
+  .ai-right {
+    position: relative;
+  }
+  .ai-chat-demo {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+  }
+  .ai-chat-header {
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 1rem 1.4rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 0.78rem; font-weight: 600; color: var(--cream);
+  }
+  .ai-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .ai-dot.green { background: #4ade80; box-shadow: 0 0 6px #4ade80; animation: pulse-green 2s infinite; }
+  @keyframes pulse-green { 0%,100%{opacity:1} 50%{opacity:0.4} }
+  .ai-messages { padding: 1.4rem; display: flex; flex-direction: column; gap: 0.8rem; }
+  .ai-msg {
+    max-width: 80%;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    line-height: 1.55;
+  }
+  .ai-msg.user { background: var(--accent2); color: white; align-self: flex-end; border-radius: 8px 8px 2px 8px; }
+  .ai-msg.bot { background: rgba(255,255,255,0.06); color: rgba(245,242,235,0.8); align-self: flex-start; border-radius: 8px 8px 8px 2px; }
+  .ai-msg.bot strong { color: var(--cream); }
+  .ai-typing {
+    display: flex; gap: 4px; padding: 0.75rem 1rem;
+    background: rgba(255,255,255,0.06); border-radius: 8px 8px 8px 2px;
+    align-self: flex-start; max-width: 60px;
+  }
+  .ai-typing span {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(245,242,235,0.4);
+    animation: typing 1.2s infinite;
+  }
+  .ai-typing span:nth-child(2) { animation-delay: 0.2s; }
+  .ai-typing span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes typing { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-5px)} }
+  .ai-input-row {
+    padding: 1rem 1.4rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex; gap: 0.6rem; align-items: center;
+  }
+  .ai-input {
+    flex: 1; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px; padding: 0.6rem 0.9rem;
+    font-size: 0.75rem; color: rgba(245,242,235,0.5);
+    font-family: 'DM Sans', sans-serif;
+  }
+  .ai-send {
+    width: 32px; height: 32px;
+    background: var(--accent2); border: none; border-radius: 4px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 0.8rem;
+    transition: background 0.2s;
+  }
+  .ai-send:hover { background: var(--accent); }
+
+  /* REVIEWS */
+  #reviews { background: var(--warm); }
+  .reviews-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; }
+  .overall-rating {
+    display: flex; align-items: center; gap: 1.2rem;
+    background: var(--card);
+    padding: 1.2rem 1.8rem;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  .or-num { font-family: 'Syne', sans-serif; font-size: 2.6rem; font-weight: 800; line-height: 1; }
+  .or-stars { font-size: 1rem; color: #f59e0b; letter-spacing: 0.04em; }
+  .or-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .review-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.8rem;
+    position: relative;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .review-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(10,10,15,0.08); }
+  .review-card.featured { background: var(--ink); color: var(--cream); border-color: transparent; grid-column: span 2; }
+  .review-quote {
+    font-size: 2.5rem;
+    color: var(--accent2);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    font-family: Georgia, serif;
+  }
+  .review-card.featured .review-quote { color: var(--accent); }
+  .review-text {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+  }
+  .review-card.featured .review-text { color: rgba(245,242,235,0.65); font-size: 0.95rem; }
+  .review-author { display: flex; align-items: center; gap: 0.8rem; }
+  .review-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.75rem;
+    color: white;
+  }
+  .review-name { font-family: 'Syne', sans-serif; font-size: 0.88rem; font-weight: 700; }
+  .review-role { font-size: 0.72rem; color: var(--muted); margin-top: 0.1rem; }
+  .review-card.featured .review-name { color: var(--cream); }
+  .review-card.featured .review-role { color: rgba(245,242,235,0.45); }
+  .review-stars { position: absolute; top: 1.8rem; right: 1.8rem; font-size: 0.78rem; color: #f59e0b; letter-spacing: 0.04em; }
+  .upwork-badge {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    background: #14a800;
+    color: white;
+    font-size: 0.62rem; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 0.2rem 0.55rem;
+    border-radius: 2px;
+    margin-bottom: 0.6rem;
+  }
+
+  /* PROCESS */
+  #process { background: var(--cream); }
+  .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 3rem; }
+  .process-step {
+    padding: 2rem;
+    border: 1px solid var(--border);
+    position: relative;
+    transition: background 0.25s;
+  }
+  .process-step:not(:first-child) { border-left: none; }
+  .process-step:hover { background: var(--warm); }
+  .step-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem; font-weight: 800;
+    color: rgba(10,10,15,0.06);
+    line-height: 1; margin-bottom: 1rem;
+  }
+  .step-title { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .step-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.65; }
+
+  /* CTA */
+  #cta {
+    background: var(--ink);
+    padding: 7rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  #cta::before {
+    content: '';
+    position: absolute;
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(224,112,64,0.08) 0%, transparent 65%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  #cta .section-label { color: var(--accent); justify-content: center; }
+  #cta .section-label::before { background: var(--accent); }
+  #cta .section-title { color: var(--cream); margin: 0 auto 1rem; max-width: 700px; }
+  #cta .section-subtitle { color: rgba(245,242,235,0.45); margin: 0 auto 2.5rem; text-align: center; }
+  .cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .cta-contacts { display: flex; gap: 3rem; justify-content: center; margin-top: 3rem; padding-top: 3rem; border-top: 1px solid rgba(255,255,255,0.06); }
+  .cta-contact { text-align: center; }
+  .cta-contact a { font-size: 0.88rem; font-weight: 500; color: rgba(245,242,235,0.6); text-decoration: none; transition: color 0.2s; }
+  .cta-contact a:hover { color: var(--accent2); }
+  .cta-contact-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(245,242,235,0.25); margin-bottom: 0.3rem; }
+
+  /* FOOTER */
+  footer {
+    background: #050508;
+    padding: 1.6rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
+  footer p { font-size: 0.75rem; color: rgba(245,242,235,0.2); }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { font-size: 0.72rem; color: rgba(245,242,235,0.25); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: rgba(245,242,235,0.6); }
+
+  /* Scroll animations */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* Mobile */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.4rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    .hero { grid-template-columns: 1fr; padding: 5rem 1.5rem 3rem; }
+    .hero-right { display: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .project-card:first-child { grid-column: span 1; }
+    .ai-grid { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .review-card.featured { grid-column: span 1; }
+    .process-grid { grid-template-columns: 1fr 1fr; }
+    .hero-stats { gap: 1.5rem; }
+    .reviews-header { flex-direction: column; align-items: flex-start; gap: 1.2rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+    body { cursor: auto; }
+    .cursor, .cursor-follower { display: none; }
+    #cta { padding: 5rem 1.5rem; }
+    .portfolio-intro { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor" style="left: 1236px; top: 19px; width: 12px; height: 12px;"></div>
+<div class="cursor-follower" id="cursor-follower" style="left: 1200.53px; top: 48.0317px; opacity: 0.4;"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="file:///C:/Users/umarf/Downloads/index_2.html#" class="nav-logo">MU<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="file:///C:/Users/umarf/Downloads/index_2.html#services">Services</a></li>
+    <li><a href="file:///C:/Users/umarf/Downloads/index_2.html#work">Work</a></li>
+    <li><a href="file:///C:/Users/umarf/Downloads/index_2.html#ai-section">AI Features</a></li>
+    <li><a href="file:///C:/Users/umarf/Downloads/index_2.html#reviews">Reviews</a></li>
+    <li><a href="file:///C:/Users/umarf/Downloads/index_2.html#cta" class="nav-cta">Hire Me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">UMAR</div>
+  <div class="hero-left">
+    <div class="hero-eyebrow">Available for Work — 100% Job Success</div>
+    <h1 class="hero-title">
+      Webflow<br>
+      <span class="line2">Developer</span><br>
+      &amp; AI Builder
+    </h1>
+    <p class="hero-desc">
+      I design and build fast, responsive, visually precise websites on Webflow — now supercharged with AI chatbots, automation, and intelligent features that make your site work harder for you.
+    </p>
+    <div class="hero-actions">
+      <a href="file:///C:/Users/umarf/Downloads/index_2.html#work" class="btn-primary">
+        View My Work
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+      </a>
+      <a href="file:///C:/Users/umarf/Downloads/index_2.html#cta" class="btn-ghost">Let's Build Together</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">5<span>★</span></div>
+        <div class="stat-label">All Reviews</div>
+      </div>
+      <div>
+        <div class="stat-num">100<span>%</span></div>
+        <div class="stat-label">Job Success</div>
+      </div>
+      <div>
+        <div class="stat-num">4<span>+</span></div>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+      <div>
+        <div class="stat-num">AI<span>⚡</span></div>
+        <div class="stat-label">Powered</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card-stack">
+      <div class="hero-card-bg"></div>
+      <div class="hero-card-main">
+        <div class="hc-badge">Open to Projects</div>
+        <div class="hc-avatar">MU</div>
+        <div class="hc-name">Muhammad Umar</div>
+        <div class="hc-role">Webflow Developer &amp; AI Integration Specialist</div>
+        <div class="hc-skills">
+          <span class="hc-skill">Webflow</span>
+          <span class="hc-skill">Responsive Design</span>
+          <span class="hc-skill">UI/UX</span>
+          <span class="hc-skill ai">AI Chatbots ✦</span>
+          <span class="hc-skill ai">AI Integration ✦</span>
+          <span class="hc-skill">SEO</span>
+          <span class="hc-skill">CMS</span>
+        </div>
+        <div class="hc-divider"></div>
+        <div class="hc-rating">
+          <span class="stars">★★★★★</span>
+          <strong>5.0</strong>
+          <span>· Upwork Verified</span>
+        </div>
+        <div class="hc-badge-row">
+          <span class="hc-mini-badge green">100% Success</span>
+          <span class="hc-mini-badge">Hyderabad, PK</span>
+          <span class="hc-mini-badge">Fast Delivery</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header reveal">
+    <div class="section-label">What I Do</div>
+    <h2 class="section-title">Services Built<br>to Grow You</h2>
+    <p class="section-subtitle">From pixel-perfect Webflow builds to AI-powered chatbots and everything between — I deliver results that look great and work harder.</p>
+  </div>
+  <div class="services-grid reveal reveal-delay-1">
+    <div class="service-card">
+      <div class="service-icon">🌐</div>
+      <div class="service-name">Webflow Development</div>
+      <div class="service-desc">Custom Webflow websites built from scratch or redesigned — fast, responsive, and visually sharp. Clean CMS structure and SEO-ready from day one.</div>
+      <span class="service-tag">Core Service</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📱</div>
+      <div class="service-name">Responsive Landing Pages</div>
+      <div class="service-desc">Mobile-first landing pages that convert. Every pixel checked on every screen size — because your clients are coming from everywhere.</div>
+      <span class="service-tag">Core Service</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✏️</div>
+      <div class="service-name">UI/UX Design &amp; Refresh</div>
+      <div class="service-desc">Visual redesigns and modern refreshes. Fresh layouts, improved hierarchy, and cohesive branding that makes your site feel premium.</div>
+      <span class="service-tag">Core Service</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🤖</div>
+      <div class="service-name">AI Chatbot Integration</div>
+      <div class="service-desc">Deploy a smart, on-brand chatbot directly into your Webflow site. Handles FAQs, qualifies leads, and engages visitors 24/7 — powered by Claude AI.</div>
+      <span class="service-tag orange">AI-Powered ✦</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✍️</div>
+      <div class="service-name">AI Content Generation</div>
+      <div class="service-desc">Copy, blog posts, product descriptions, and page content written with AI assistance — fast, on-brand, and SEO-optimized. No more blank-page delays.</div>
+      <span class="service-tag orange">AI-Powered ✦</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎵</div>
+      <div class="service-name">Music &amp; Media Integration</div>
+      <div class="service-desc">Seamless music players, audio embeds, and rich media integrations into Webflow — perfectly timed, smooth, and on-brand. Delivered for a real client.</div>
+      <span class="service-tag">Proven Delivery</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">⚙️</div>
+      <div class="service-name">Webflow Fixes &amp; Edits</div>
+      <div class="service-desc">Something broken? Need a section added? Fast turnaround on targeted Webflow fixes, additions, and adjustments without touching what already works.</div>
+      <span class="service-tag">On-Demand</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🚀</div>
+      <div class="service-name">Publishing &amp; Launch</div>
+      <div class="service-desc">Domain connection, custom code publishing, SEO settings, and go-live support. I'll get your site out the door properly — with no technical headaches.</div>
+      <span class="service-tag">Core Service</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🖋️</div>
+      <div class="service-name">AI Design Concepts</div>
+      <div class="service-desc">Not sure what you want yet? I'll generate AI-assisted design concepts and wireframes to visualize your site before writing a single line of code.</div>
+      <span class="service-tag orange">AI-Powered ✦</span>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="work">
+  <div class="portfolio-intro reveal">
+    <div>
+      <div class="section-label">Selected Work</div>
+      <h2 class="section-title">Projects That<br>Speak for Themselves</h2>
+    </div>
+    <a href="file:///C:/Users/umarf/Downloads/index_2.html#cta" class="btn-ghost">
+      Start Your Project
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+    </a>
+  </div>
+  <div class="portfolio-grid reveal reveal-delay-1">
+
+    <!-- Client: Prisma (featured) -->
+    <div class="project-card">
+      <div class="project-thumb">
+        <div class="project-thumb-inner preview-prisma">
+          <div>
+            <div class="plogo">✦ Prisma</div>
+            <div class="ph">Premium Brand Experience<br>Built on Webflow</div>
+            <div class="pp">A polished client site built end-to-end with clean structure, strong typography, and conversion-focused layout.</div>
+            <div class="pblocklist">
+              <div class="pblock" style="width:90%"></div>
+              <div class="pblock"></div>
+              <div class="pblock"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="client-badge">✦ Real Client</div>
+        <div class="project-category">Webflow · Full Build</div>
+        <div class="project-name">Prisma — Client Website</div>
+        <p class="project-desc">A complete Webflow build delivered for a real client. Clean design system, structured CMS, and a seamless experience across all devices.</p>
+        <a href="https://prisma-f2c05e.webflow.io/" target="_blank" class="project-link">
+          View Live Site
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"></path></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Client: Emile's Site -->
+    <div class="project-card">
+      <div class="project-thumb">
+        <div class="project-thumb-inner preview-mntn">
+          <div>
+            <div class="peyebrow">Client Project</div>
+            <div class="pbig">Music Integration<br><span>+ Web Refresh</span></div>
+            <div class="pmountain">
+              <svg viewBox="0 0 300 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="0,60 60,10 90,30 140,0 180,35 220,15 260,40 300,20 300,60" fill="rgba(134,239,172,0.15)"></polygon>
+                <polyline points="0,60 60,10 90,30 140,0 180,35 220,15 260,40 300,20" stroke="rgba(134,239,172,0.4)" stroke-width="1.5"></polyline>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="client-badge">✦ Real Client</div>
+        <div class="project-category">Webflow · Enhancement</div>
+        <div class="project-name">Emile's Site — Music + Refresh</div>
+        <p class="project-desc">Custom music player integration, visual design updates, and new sections added to an existing Webflow site. ★★★★★ client review.</p>
+        <a href="https://emiles-site-0fc37f.webflow.io/" target="_blank" class="project-link">
+          View Live Site
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"></path></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Banquee Demo -->
+    <div class="project-card">
+      <div class="project-thumb">
+        <div class="project-thumb-inner preview-banquee">
+          <div>
+            <div class="pnav"><span>Banquee</span><span>Login · Open Account</span></div>
+            <div class="phero">Banking<br>starts here.</div>
+            <div class="psub">Instant transfers · Savings accounts · 100% mobile</div>
+            <div class="pbtns">
+              <div class="pbtn solid">Open Account</div>
+              <div class="pbtn outline">Compare Cards</div>
+            </div>
+            <div class="pcards">
+              <div class="pcard c1"></div>
+              <div class="pcard c2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="project-category">Webflow · Demo / Showcase</div>
+        <div class="project-name">Banquee — FinTech Banking UI</div>
+        <p class="project-desc">A full-featured fintech banking website demo. Showcases advanced Webflow layout techniques, card UI, testimonial sliders, and a polished dark/light design system.</p>
+        <a href="https://banquee-byumar.webflow.io/" target="_blank" class="project-link">
+          View Live Demo
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"></path></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Isra University -->
+    <div class="project-card">
+      <div class="project-thumb">
+        <div class="project-thumb-inner preview-isra">
+          <div>
+            <div class="ptop">HEC Recognized · PEC Accredited · Est. 1997</div>
+            <div class="pbig">A Hallmark<br>of the Future</div>
+            <div class="psub">Isra University — Hyderabad's first private university</div>
+            <div class="pstats">
+              <div class="pstat"><div class="pstat-n">3,500+</div><div class="pstat-l">Students</div></div>
+              <div class="pstat"><div class="pstat-n">40+</div><div class="pstat-l">Programs</div></div>
+              <div class="pstat"><div class="pstat-n">3</div><div class="pstat-l">Campuses</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="project-category">HTML/CSS · Concept Redesign</div>
+        <div class="project-name">Isra University — Website Redesign</div>
+        <p class="project-desc">A concept redesign of Isra University's website. Full responsive layout, program filtering, campus sections, news feed, and contact form — built and shipped overnight.</p>
+        <a href="https://israuniversityimprovementbymuhammadumar2507-bsse033.tiiny.site/" target="_blank" class="project-link">
+          View Live Demo
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"></path></svg>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- AI SECTION -->
+<section id="ai-section">
+  <div class="ai-grid">
+    <div class="ai-left reveal">
+      <div class="section-label">AI-Enhanced Services ✦</div>
+      <h2 class="section-title">Your Website,<br>Now Powered<br>by AI</h2>
+      <p class="section-subtitle">Beyond standard web development — I integrate Claude AI directly into your Webflow site, making it smarter, faster, and more capable than ever.</p>
+      <div class="ai-features">
+        <div class="ai-feat">
+          <div class="ai-feat-icon">🤖</div>
+          <div>
+            <div class="ai-feat-title">AI Chatbot Integration</div>
+            <div class="ai-feat-desc">An always-on assistant embedded into your site. Answers visitor questions, captures leads, and handles support — trained on your content.</div>
+          </div>
+        </div>
+        <div class="ai-feat">
+          <div class="ai-feat-icon">✍️</div>
+          <div>
+            <div class="ai-feat-title">AI-Assisted Copywriting</div>
+            <div class="ai-feat-desc">Full website copy, landing page text, and blog content — written with AI and refined for your brand voice, fast and on-brief.</div>
+          </div>
+        </div>
+        <div class="ai-feat">
+          <div class="ai-feat-icon">🎨</div>
+          <div>
+            <div class="ai-feat-title">AI Design Concepts</div>
+            <div class="ai-feat-desc">Before a single line of code, I generate AI-assisted wireframes and design directions so you visualize the result upfront — no surprises.</div>
+          </div>
+        </div>
+        <div class="ai-feat">
+          <div class="ai-feat-icon">⚡</div>
+          <div>
+            <div class="ai-feat-title">Dramatically Faster Delivery</div>
+            <div class="ai-feat-desc">AI handles the repetitive parts — I focus on quality. That means you get production-ready work in a fraction of the usual timeline.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ai-right reveal reveal-delay-2">
+      <div class="ai-chat-demo">
+        <div class="ai-chat-header">
+          <div class="ai-dot green"></div>
+          AI Site Assistant · Powered by Claude
+        </div>
+        <div class="ai-messages">
+          <div class="ai-msg user">What services do you offer?</div>
+          <div class="ai-msg bot"><strong>Great question!</strong> We offer full Webflow design &amp; development, responsive landing pages, UI/UX redesigns, and now AI-powered chatbots like me — embedded right into your site! 🚀</div>
+          <div class="ai-msg user">How fast can you deliver?</div>
+          <div class="ai-msg bot">Most landing pages: <strong>3–5 days.</strong> Full site builds vary by scope. With AI-assisted workflows, delivery is significantly faster than traditional methods.</div>
+          <div class="ai-msg user">Do you work with Webflow CMS?</div>
+          
+        <div class="ai-msg bot">Absolutely! Webflow CMS is a core part of my workflow. I build fully editable, client-friendly CMS collections so you can update content without touching code. 🎯</div></div>
+        <div class="ai-input-row">
+          <input class="ai-input" placeholder="Ask anything about the site..." readonly="">
+          <button class="ai-send">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-header reveal">
+    <div>
+      <div class="section-label">Client Reviews</div>
+      <h2 class="section-title">What Clients<br>Are Saying</h2>
+    </div>
+    <div class="overall-rating">
+      <div>
+        <div class="or-num">5.0</div>
+        <div class="or-stars">★★★★★</div>
+      </div>
+      <div>
+        <div class="or-label">Average Rating</div>
+        <div class="or-label" style="margin-top:0.3rem">100% Job Success</div>
+        <div class="or-label" style="margin-top:0.3rem">Upwork Verified</div>
+      </div>
+    </div>
+  </div>
+  <div class="reviews-grid reveal reveal-delay-1">
+
+    <!-- Featured review -->
+    <div class="review-card featured">
+      <div class="upwork-badge">✓ Upwork</div>
+      <div class="review-quote">"</div>
+      <p class="review-text">Working with Muhammad on our Modern Website Refresh + Music Integration was an absolute pleasure. From the start, he was attentive, communicative, and fully committed to bringing our vision to life. He not only delivered a sleek, responsive design that feels fresh and on-brand, but also flawlessly integrated our music elements in a way that feels seamless and intuitive. His attention to detail, creative eye, and technical skill truly set him apart. Most importantly, Muhammad made the process feel easy and enjoyable — always open to feedback and going the extra mile to make sure we were happy. Highly recommend him to anyone looking to elevate their digital presence!</p>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-author">
+        <div class="review-avatar">E</div>
+        <div>
+          <div class="review-name">Emile</div>
+          <div class="review-role">Modern Website Refresh + Music Integration</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="upwork-badge">✓ Upwork</div>
+      <div class="review-quote">"</div>
+      <p class="review-text">Muhammad was very responsive and willing to adapt to our project needs, very very fast and professional. He seems very driven.</p>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-author">
+        <div class="review-avatar">C</div>
+        <div>
+          <div class="review-name">Client</div>
+          <div class="review-role">Landing Page · Mobile</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dummy review 1 -->
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <p class="review-text">Muhammad redesigned our consultancy homepage in under a week and it looks incredible. Clean, professional, and exactly what we asked for. We'll definitely be working with him again.</p>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-author">
+        <div class="review-avatar" style="background: linear-gradient(135deg,#6366f1,#8b5cf6)">AR</div>
+        <div>
+          <div class="review-name">Ahmed R.</div>
+          <div class="review-role">Business Owner, Karachi</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dummy review 2 -->
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <p class="review-text">Honestly surprised by the quality and the speed. Gave him a rough idea of what we needed and he came back with something that looked way more polished than we expected. No back and forth, just results.</p>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-author">
+        <div class="review-avatar" style="background: linear-gradient(135deg,#0ea5e9,#14b8a6)">SN</div>
+        <div>
+          <div class="review-name">Sara N.</div>
+          <div class="review-role">Startup Founder, Dubai</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dummy review 3 -->
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <p class="review-text">We needed a landing page fast for a product launch and Muhammad delivered it in 3 days, responsive, fast, and exactly on brand. Super reliable and easy to communicate with.</p>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-author">
+        <div class="review-avatar" style="background: linear-gradient(135deg,#f59e0b,#ef4444)">TK</div>
+        <div>
+          <div class="review-name">Tariq K.</div>
+          <div class="review-role">E-Commerce, Lahore</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dummy review 4 -->
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <p class="review-text">The AI chatbot he integrated on our site has already saved us hours of answering repetitive questions. It's on-brand, accurate, and our visitors love it. Really forward-thinking work.</p>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-author">
+        <div class="review-avatar" style="background: linear-gradient(135deg,#10b981,#0d9488)">FA</div>
+        <div>
+          <div class="review-name">Fatima A.</div>
+          <div class="review-role">Agency Director, Islamabad</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dummy review 5 -->
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <p class="review-text">I've worked with several Webflow developers and Muhammad is the most detail-oriented one I've found. Spacing, font sizes, hover states — everything was handled without needing to ask twice.</p>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-author">
+        <div class="review-avatar" style="background: linear-gradient(135deg,#e879f9,#a21caf)">JM</div>
+        <div>
+          <div class="review-name">James M.</div>
+          <div class="review-role">Creative Director, London</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="reveal" style="max-width: 560px; margin-bottom: 0;">
+    <div class="section-label">How I Work</div>
+    <h2 class="section-title">Simple Process,<br>Serious Results</h2>
+  </div>
+  <div class="process-grid reveal reveal-delay-1">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <div class="step-title">Understand</div>
+      <p class="step-desc">We talk through your goals, brand, and audience. I ask the right questions so there are no surprises later.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <div class="step-title">Design</div>
+      <p class="step-desc">I produce a concept — layout, structure, visual direction. You see exactly where we're going before I build.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <div class="step-title">Build</div>
+      <p class="step-desc">Clean Webflow development. Responsive, fast, and structured properly for CMS and future edits.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <div class="step-title">Launch</div>
+      <p class="step-desc">Testing, publishing, domain setup, and handoff. I make sure everything works before the site goes live.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="section-label reveal">Ready to Build</div>
+  <h2 class="section-title reveal reveal-delay-1">Let's Build Something<br>Worth Talking About</h2>
+  <p class="section-subtitle reveal reveal-delay-2">Whether you need a brand new Webflow site, an AI-powered chatbot, or a complete redesign — I'm ready. Fast delivery. Clear communication. Real results.</p>
+  <div class="cta-actions reveal reveal-delay-3">
+    <a href="https://www.upwork.com/freelancers/~01da8579dc37017e1d" target="_blank" class="btn-primary">
+      Hire Me on Upwork
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+    </a>
+    <a href="mailto:muhammadumar2507@example.com" class="btn-primary" style="background: rgba(255,255,255,0.08); color: var(--cream);">
+      Email Me Directly
+    </a>
+  </div>
+  <div class="cta-contacts reveal reveal-delay-4">
+    <div class="cta-contact">
+      <div class="cta-contact-label">Upwork Profile</div>
+      <a href="https://www.upwork.com/freelancers/~01da8579dc37017e1d" target="_blank">Muhammad Umar ↗</a>
+    </div>
+    <div class="cta-contact">
+      <div class="cta-contact-label">Location</div>
+      <a href="file:///C:/Users/umarf/Downloads/index_2.html#">Hyderabad, Pakistan</a>
+    </div>
+    <div class="cta-contact">
+      <div class="cta-contact-label">Availability</div>
+      <a href="file:///C:/Users/umarf/Downloads/index_2.html#">Open to Projects</a>
+    </div>
+    <div class="cta-contact">
+      <div class="cta-contact-label">Response Time</div>
+      <a href="file:///C:/Users/umarf/Downloads/index_2.html#">Within 12 Hours</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Muhammad Umar. All rights reserved.</p>
+  <div class="footer-links">
+    <a href="https://www.upwork.com/freelancers/~01da8579dc37017e1d" target="_blank">Upwork</a>
+    <a href="file:///C:/Users/umarf/Downloads/index_2.html#work">Portfolio</a>
+    <a href="file:///C:/Users/umarf/Downloads/index_2.html#cta">Contact</a>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const follower = document.getElementById('cursor-follower');
+  let mx = 0, my = 0, fx = 0, fy = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+  function animateFollower() {
+    fx += (mx - fx) * 0.12;
+    fy += (my - fy) * 0.12;
+    follower.style.left = fx + 'px';
+    follower.style.top = fy + 'px';
+    requestAnimationFrame(animateFollower);
+  }
+  animateFollower();
+
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.width = '20px'; cursor.style.height = '20px'; follower.style.opacity = '0.15'; });
+    el.addEventListener('mouseleave', () => { cursor.style.width = '12px'; cursor.style.height = '12px'; follower.style.opacity = '0.4'; });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Animated typing in chatbot
+  const typingBubble = document.querySelector('.ai-typing');
+  const messages = document.querySelector('.ai-messages');
+  setTimeout(() => {
+    if (typingBubble) {
+      typingBubble.remove();
+      const reply = document.createElement('div');
+      reply.className = 'ai-msg bot';
+      reply.innerHTML = 'Absolutely! Webflow CMS is a core part of my workflow. I build fully editable, client-friendly CMS collections so you can update content without touching code. 🎯';
+      messages.appendChild(reply);
+    }
+  }, 3200);
+</script>
+
+
+
+</body></html>
